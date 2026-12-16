@@ -33,6 +33,7 @@ Type `/cstack <task>` in Claude Code, or just describe a non-trivial coding task
 | `reference/` | Deeper guides the playbooks link to: debugging, testing, design, review checklist, safety, writing |
 | `templates/` | Spec and PR templates |
 | `scripts/check.sh` | Lint: frontmatter, cross-file links, and principle IDs |
+| `.github/workflows/check.yml` | Runs the lint on every push and pull request |
 
 ## Contributing
 
