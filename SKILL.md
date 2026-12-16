@@ -75,8 +75,8 @@ Use them to protect the main context and to get review that isn't anchored on yo
 
 - `Explore`: broad read-only sweeps ("find every consumer of `status`").
 - `Plan`: second design opinion on an L-tier change.
-- `backend-test-architect`: test strategy for APIs and services.
-- `playwright-frontend-tester`: UI verification on the real browser.
+- `backend-test-architect`: test strategy for APIs and services. Ships in `agents/`.
+- `playwright-frontend-tester`: UI verification on the real browser. Ships in `agents/`.
 - `general-purpose`: implementation slices with disjoint files.
 
 Brief every subagent with the goal, the exact file paths, the data shape, the success check, and this line: `Follow ~/.claude/skills/cstack/principles.md.` You own their output. Read the diff and verify it yourself.
