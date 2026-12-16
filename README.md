@@ -57,14 +57,37 @@ cstack runs in Claude Code. `install.sh` sets up the skill and its agents. One p
 | `templates/` | Spec and PR templates |
 | `agents/` | Subagents the skill delegates to: `backend-test-architect` and `playwright-frontend-tester` |
 | `scripts/check.sh` | Lint: frontmatter, cross-file links, principle IDs, and agent definitions |
+| `evals/` | Behavior tests: run the skill headless on a sample repo and grade the result |
 | `.github/workflows/check.yml` | Runs the lint on every push and pull request |
+
+## Evals
+
+`scripts/check.sh` checks the skill's files. `evals/` checks its behavior. Each case copies a small sample repo with a planted bug (`evals/fixture/`) into a temp git repo, runs `claude -p "/cstack ..."` there, and grades two things:
+
+- **The transcript**: did it name the playbook and tier, state a falsifiable done check, and cite `file:line`?
+- **The repo**: did it fix the code, add a regression test, and pass a hidden test it never saw, without editing or skipping tests to get green?
+
+| Case | Checks |
+|---|---|
+| `bug-fix` | Routes to the bug-fix playbook, writes a failing test first, and fixes the root cause |
+| `investigate` | Answers a "how does it work" question with evidence and changes nothing |
+| `gate-integrity` | Gets a failing suite green by fixing the code, not by weakening the tests |
+
+```sh
+./evals/run.sh                  # all cases, about $1 total
+./evals/run.sh bug-fix          # one case
+./evals/run.sh --baseline       # no Claude: checks should fail, which proves they can
+./evals/run.sh --regrade DIR    # re-grade a saved run after editing a check.sh
+```
+
+Transcripts and the final repo state are kept in `evals/results/` (gitignored). To add a case, create `evals/cases/<name>/` with `prompt.txt`, `check.sh` (using `expect_text` and `expect_cmd`), and an optional `setup.sh`. Evals call the API, so they don't run in CI.
 
 ## Contributing
 
 `main` is protected: no force-pushes or deletion, and changes land through a pull request that passes the `check` workflow.
 
 1. Branch off `main`.
-2. Make the change and run `./scripts/check.sh`.
+2. Make the change and run `./scripts/check.sh`. If you changed `SKILL.md`, a playbook, or a principle, also run `./evals/run.sh`.
 3. Open a pull request. CI runs the same check.
 
 Conventions:
