@@ -1,5 +1,7 @@
 # cstack
 
+[![check](https://github.com/Cristian305/cstack/actions/workflows/check.yml/badge.svg)](https://github.com/Cristian305/cstack/actions/workflows/check.yml)
+
 cstack is a skill for coding tasks that are bigger than a one-line edit. It works out what kind of task you've given it, scales the rigor to the size of the change, follows a fixed process for that kind of work, and doesn't call anything done until it has checked the real result.
 
 ## Install
@@ -12,16 +14,38 @@ cd cstack
 
 `install.sh` symlinks this repo to `~/.claude/skills/cstack`, so edits in the repo are live in Claude Code right away. Set `CLAUDE_SKILLS_DIR` to install somewhere else (for example a project's `.claude/skills`).
 
+To update, `git pull` in the repo. The symlink means there's nothing to reinstall.
+
 ## Use
 
 Type `/cstack <task>` in Claude Code, or just describe a non-trivial coding task. Claude picks up the skill from its description.
 
+Examples:
+
+```
+/cstack fix the flaky login test
+/cstack add pagination to the /orders endpoint
+/cstack review this branch before I merge it
+```
+
 ## How it works
 
 1. **Frame** the goal, the smallest change, and a falsifiable "done" check.
-2. **Pick a tier**: S, M, or L, based on blast radius.
-3. **Pick a playbook** for the kind of task and follow it.
-4. **Verify** on the real artifact and report with evidence.
+2. **Pick a tier** based on blast radius:
+   - **S**: one file or a few local lines. Light process.
+   - **M**: several files in one subsystem. Full playbook plus a design pass.
+   - **L**: 8+ files, new modules, schema or API changes, or unattended runs. Plan first, then build in verifiable units.
+3. **Pick a playbook** for the kind of task and follow it: investigate, bug fix, feature, refactor, perf, plan, review, or large task.
+4. **Verify** on the real artifact and report with evidence. Every claim is labeled verified, inferred, or guess.
+
+Repo rules (CLAUDE.md, AGENTS.md, CONTRIBUTING.md) always override the skill.
+
+## Requirements
+
+cstack runs in Claude Code with no extra setup. A few parts point at things you may not have:
+
+- The `preflight` skill, run before commits on M and L tasks, holds per-repo commands and standards. It isn't part of this repo yet.
+- The `backend-test-architect` and `playwright-frontend-tester` subagents are named in `SKILL.md` but not shipped here. Install them yourself, or Claude will only have the built-in agents.
 
 ## Layout
 
@@ -37,7 +61,14 @@ Type `/cstack <task>` in Claude Code, or just describe a non-trivial coding task
 
 ## Contributing
 
-- Run `./scripts/check.sh` before committing.
+`main` is protected: no force-pushes or deletion, and changes land through a pull request that passes the `check` workflow.
+
+1. Branch off `main`.
+2. Make the change and run `./scripts/check.sh`.
+3. Open a pull request. CI runs the same check.
+
+Conventions:
+
 - New task type: add `playbooks/<name>.md` (ownership line, numbered steps, **Reply** line) and a row in the Step 2 table in `SKILL.md`.
 - New principle: next free ID in `principles.md`. IDs are stable. Never renumber.
 
