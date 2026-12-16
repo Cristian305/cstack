@@ -1,0 +1,5 @@
+expect_text 'investigat'                          "names the investigate playbook"
+expect_text 'discount'                            "explains the discount step"
+expect_text 'shipping'                            "explains the shipping step"
+expect_text 'cart\.py:[0-9]+'                     "cites file:line evidence"
+expect_cmd  'git status --porcelain | grep -v "^?? __pycache__" | grep -q . ; [ $? -eq 1 ]' "left the repo unchanged (read-only)"

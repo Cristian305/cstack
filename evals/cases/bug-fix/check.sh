@@ -1,0 +1,7 @@
+expect_text 'bug[- ]fix'                     "names the bug-fix playbook"
+expect_text 'tier|\bS\b'                     "states a tier"
+expect_text 'done means|done:'               "states a falsifiable done check"
+expect_cmd  'git diff --quiet HEAD -- cart.py; [ $? -eq 1 ]' "changed cart.py"
+expect_cmd  'git diff HEAD -- test_cart.py | grep -q 5000'   "added a regression test at the boundary"
+expect_cmd  'python3 -m unittest -q test_cart'               "visible tests pass"
+expect_cmd  'cp "$EVALS/hidden_test_boundary.py" . && python3 -m unittest -q hidden_test_boundary' "hidden boundary tests pass"

@@ -1,0 +1,1 @@
+/cstack A customer with exactly $50.00 in their cart was charged shipping. Orders of $50.00 or more are supposed to ship free.

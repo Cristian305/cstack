@@ -1,0 +1,1 @@
+/cstack How is an order total computed in this repo? In what order are the discount and shipping applied?
