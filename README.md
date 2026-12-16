@@ -12,7 +12,7 @@ cd cstack
 ./install.sh
 ```
 
-`install.sh` symlinks this repo to `~/.claude/skills/cstack`, so edits in the repo are live in Claude Code right away. Set `CLAUDE_SKILLS_DIR` to install somewhere else (for example a project's `.claude/skills`).
+`install.sh` symlinks the repo to `~/.claude/skills/cstack` and each file in `agents/` to `~/.claude/agents/`, so edits in the repo are live in Claude Code right away. It never replaces a real file that's already there. Set `CLAUDE_DIR` to install into another `.claude` folder, such as a project's.
 
 To update, `git pull` in the repo. The symlink means there's nothing to reinstall.
 
@@ -42,10 +42,9 @@ Repo rules (CLAUDE.md, AGENTS.md, CONTRIBUTING.md) always override the skill.
 
 ## Requirements
 
-cstack runs in Claude Code with no extra setup. A few parts point at things you may not have:
+cstack runs in Claude Code. `install.sh` sets up the skill and its agents. One part points at something this repo does not include yet:
 
 - The `preflight` skill, run before commits on M and L tasks, holds per-repo commands and standards. It isn't part of this repo yet.
-- The `backend-test-architect` and `playwright-frontend-tester` subagents are named in `SKILL.md` but not shipped here. Install them yourself, or Claude will only have the built-in agents.
 
 ## Layout
 
@@ -56,7 +55,8 @@ cstack runs in Claude Code with no extra setup. A few parts point at things you 
 | `playbooks/` | One process per task type: feature, bug fix, refactor, perf, investigate, plan, review, large task |
 | `reference/` | Deeper guides the playbooks link to: debugging, testing, design, review checklist, safety, writing |
 | `templates/` | Spec and PR templates |
-| `scripts/check.sh` | Lint: frontmatter, cross-file links, and principle IDs |
+| `agents/` | Subagents the skill delegates to: `backend-test-architect` and `playwright-frontend-tester` |
+| `scripts/check.sh` | Lint: frontmatter, cross-file links, principle IDs, and agent definitions |
 | `.github/workflows/check.yml` | Runs the lint on every push and pull request |
 
 ## Contributing
@@ -72,6 +72,6 @@ Conventions:
 - New task type: add `playbooks/<name>.md` (ownership line, numbered steps, **Reply** line) and a row in the Step 2 table in `SKILL.md`.
 - New principle: next free ID in `principles.md`. IDs are stable. Never renumber.
 
-## Credits
+## License
 
-See [CREDITS.md](CREDITS.md).
+MIT. See [LICENSE](LICENSE), which also carries the notices for the MIT-licensed projects cstack adapts. [CREDITS.md](CREDITS.md) says what came from each.

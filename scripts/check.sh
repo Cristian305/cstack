@@ -26,4 +26,12 @@ for id in $(git ls-files '*.md' | xargs grep -ohE '\bP[0-9]+\b' | sort -u); do
   grep -qx "$id" <<<"$defined" || err "principle $id cited but not defined"
 done
 
+# 4. Each agent's frontmatter name matches its file, and SKILL.md names every shipped agent.
+for agent in agents/*.md; do
+  name=$(basename "$agent" .md)
+  grep -qE "^name: $name\$" "$agent" || err "$agent frontmatter name must be '$name'"
+  grep -qE '^description: .+' "$agent" || err "$agent frontmatter missing description"
+  grep -q "\`$name\`" SKILL.md || err "$agent is not referenced in SKILL.md"
+done
+
 [[ $fail -eq 0 ]] && echo "ok" || exit 1

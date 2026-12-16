@@ -7,4 +7,4 @@ cstack adapts ideas and condensed text from these MIT-licensed projects:
 - **gstack** (Garry Tan): completeness ethos, search-before-building layers, plan scope challenge and complexity threshold, pre-landing review checklist, gate integrity, destructive-command list.
 - **astack** (astack-tech): code-as-source-of-truth, test-first, strict gates, small focused changes, definition of done.
 
-Each source is MIT licensed. Copyright stays with its authors.
+Each source is MIT licensed. Copyright stays with its authors. Their notices are in [LICENSE](LICENSE).
